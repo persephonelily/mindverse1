@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindSpace | Ringkasan Materi Hukum Administrasi Negara</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: VS Code / Coding Monospace Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'orbitron': ['"Space Mono"', 'monospace'],
+                        'chakra': ['"JetBrains Mono"', 'monospace'],
+                        'mono-tech': ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        space: {
+                            950: '#060812',
+                            900: '#0B0F1E',
+                            800: '#13192E',
+                            700: '#1C2542',
+                        },
+                        nebula: {
+                            cyan: '#7DD3FC',
+                            purple: '#A78BFA',
+                            indigo: '#6366F1',
+                            pink: '#C084FC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Deep Space & Code-Editor Styling -->
+    <style>
+        body {
+            background-color: #060812;
+            color: #CBD5E1;
+            font-family: 'JetBrains Mono', monospace;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Background Starfield Canvas */
+        #space-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Subtle Deep Space Nebula Depth */
+        .nebula-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: 
+                radial-gradient(circle at 20% 25%, rgba(79, 70, 229, 0.14) 0%, transparent 48%),
+                radial-gradient(circle at 80% 75%, rgba(56, 189, 248, 0.09) 0%, transparent 48%),
+                radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.4) 0%, transparent 70%);
+        }
+
+        /* Subtle Starlight Title */
+        .title-glow {
+            text-shadow: 0 0 28px rgba(129, 140, 248, 0.25);
+        }
+
+        /* Clean Space Card */
+        .cosmic-card {
+            background: rgba(11, 15, 30, 0.84);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Interactive Module Card Hover */
+        .module-btn {
+            transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .module-btn:hover {
+            transform: translateY(-3px);
+            background: rgba(19, 25, 46, 0.92);
+            border-color: rgba(129, 140, 248, 0.55);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(129, 140, 248, 0.2);
+        }
+
+        /* Primary Space Button (Clean & Crisp) */
+        .btn-space {
+            background: #1E293B;
+            border: 1px solid rgba(129, 140, 248, 0.55);
+            color: #F8FAFC;
+            transition: all 0.22s ease;
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.22);
+        }
+        .btn-space:hover {
+            background: #4F46E5;
+            border-color: #818CF8;
+            box-shadow: 0 6px 26px rgba(99, 102, 241, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Subtitle Bubble */
+        .space-bubble {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(8px);
+        }
+
+        /* View Transition Animation */
+        .view-section {
+            display: none;
+            animation: fadeInSpace 0.35s ease forwards;
+        }
+        .view-section.active {
+            display: block;
+        }
+        .view-section.active.flex-view {
+            display: flex;
+        }
+        @keyframes fadeInSpace {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060812;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4F46E5;
+        }
+
+        /* Styled Space Tables */
+        .space-table th {
+            background: rgba(30, 41, 59, 0.75);
+            color: #E2E8F0;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+        }
+        .space-table td {
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+        }
+        .space-table tr:hover td {
+            background: rgba(129, 140, 248, 0.06);
+        }
+
+        /* Minimalist Space Line-Art Floating Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+        }
+        @keyframes floatAstronaut {
+            0%, 100% { transform: translateY(0px) rotate(-4deg); }
+            50% { transform: translateY(-16px) rotate(4deg); }
+        }
+        @keyframes floatRocket {
+            0%, 100% { transform: translate(0px, 0px); }
+            50% { transform: translate(6px, -10px); }
+        }
+        .animate-saturn {
+            animation: floatSlow 7s ease-in-out infinite;
+        }
+        .animate-astronaut {
+            animation: floatAstronaut 8.5s ease-in-out infinite;
+        }
+        .animate-rocket {
+            animation: floatRocket 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+    <!-- Animated Starfield Canvas & Nebula Layer -->
+    <canvas id="space-canvas"></canvas>
+    <div class="nebula-overlay"></div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: LAMAN AWAL (LANDING PAGE - MINDSPACE)                         -->
+    <!-- ===================================================================== -->
+    <section id="view-landing" class="view-section active flex-view min-h-screen items-center justify-center px-4 py-12 relative overflow-hidden">
+        
+        <!-- Minimalist Line-Art Space Illustrations (Background Accents) -->
+        
+        <!-- 1. Saturn (Top Left) -->
+        <div class="pointer-events-none select-none absolute top-10 left-4 sm:top-16 sm:left-12 lg:left-24 opacity-40 sm:opacity-50 animate-saturn" aria-hidden="true">
+            <svg class="w-28 h-28 sm:w-40 sm:h-40 md:w-48 md:h-48" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Back Ring -->
+                <path d="M22 128 C 12 104, 48 76, 100 66 C 152 56, 188 68, 178 92" stroke="#818CF8" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.55"/>
+                <!-- Planet Body -->
+                <circle cx="100" cy="100" r="40" fill="#0B0F1E" stroke="#94A3B8" stroke-width="1.6"/>
+                <!-- Subtle Surface Bands -->
+                <path d="M64 88 Q 100 80 136 88" stroke="#6366F1" stroke-width="1.2" opacity="0.5"/>
+                <path d="M61 103 Q 100 96 139 103" stroke="#7DD3FC" stroke-width="1.2" opacity="0.45"/>
+                <path d="M68 118 Q 100 112 132 118" stroke="#6366F1" stroke-width="1.2" opacity="0.4"/>
+                <!-- Front Ring -->
+                <path d="M18 124 C 30 144, 72 138, 114 122 C 156 106, 188 86, 180 74" stroke="#A5B4FC" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M32 128 C 46 140, 80 132, 114 118 C 148 104, 174 88, 170 79" stroke="#7DD3FC" stroke-width="1" stroke-linecap="round" opacity="0.65"/>
+                <!-- Tiny Moon -->
+                <circle cx="158" cy="48" r="3.5" stroke="#CBD5E1" stroke-width="1.2"/>
+                <circle cx="42" cy="64" r="2" fill="#7DD3FC" opacity="0.7"/>
+            </svg>
+        </div>
+
+        <!-- 2. Astronaut (Top Right / Mid Right) -->
+        <div class="pointer-events-none select-none absolute top-14 right-4 sm:top-20 sm:right-12 lg:right-24 opacity-40 sm:opacity-50 animate-astronaut" aria-hidden="true">
+            <svg class="w-24 h-24 sm:w-36 sm:h-36 md:w-44 md:h-44" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Floating Tether Line -->
+                <path d="M124 102 C 152 108, 166 132, 150 162" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3 4"/>
+                <!-- Oxygen Backpack -->
+                <rect x="108" y="64" width="18" height="40" rx="5" fill="#0B0F1E" stroke="#6366F1" stroke-width="1.5"/>
+                <!-- Helmet -->
+                <circle cx="88" cy="52" r="22" fill="#0B0F1E" stroke="#CBD5E1" stroke-width="1.6"/>
+                <!-- Visor -->
+                <rect x="72" y="42" width="24" height="17" rx="8" fill="#13192E" stroke="#7DD3FC" stroke-width="1.5"/>
+                <!-- Visor Reflection -->
+                <path d="M77 47 L 82 47" stroke="#E0F2FE" stroke-width="1.4" stroke-linecap="round"/>
+                <!-- Torso Suit -->
+                <rect x="70" y="74" width="36" height="42" rx="10" fill="#0B0F1E" stroke="#94A3B8" stroke-width="1.6"/>
+                <!-- Chest Control Panel -->
+                <rect x="80" y="84" width="16" height="12" rx="2.5" stroke="#818CF8" stroke-width="1.2"/>
+                <circle cx="85" cy="90" r="1.5" fill="#7DD3FC"/>
+                <circle cx="91" cy="90" r="1.5" fill="#A78BFA"/>
+                <!-- Left Arm (Waving / Floating) -->
+                <path d="M70 82 C 56 80, 48 68, 44 58" stroke="#CBD5E1" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="43" cy="55" r="4" stroke="#94A3B8" stroke-width="1.4"/>
+                <!-- Right Arm -->
+                <path d="M106 86 C 118 92, 122 104, 118 114" stroke="#CBD5E1" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="117" cy="117" r="4" stroke="#94A3B8" stroke-width="1.4"/>
+                <!-- Left Leg -->
+                <path d="M79 116 L 72 142 L 64 146" stroke="#CBD5E1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Right Leg -->
+                <path d="M97 116 L 104 138 L 114 140" stroke="#CBD5E1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Subtle Stars Around -->
+                <path d="M40 112 L 40 120 M 36 116 L 44 116" stroke="#7DD3FC" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <!-- 3. Rocket (Bottom Left) -->
+        <div class="pointer-events-none select-none absolute bottom-10 left-6 sm:bottom-16 sm:left-16 lg:left-28 opacity-40 sm:opacity-50 animate-rocket" aria-hidden="true">
+            <svg class="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g transform="rotate(38 80 80)">
+                    <!-- Rocket Body -->
+                    <path d="M80 22 C 96 42, 98 76, 94 106 L 66 106 C 62 76, 64 42, 80 22 Z" fill="#0B0F1E" stroke="#CBD5E1" stroke-width="1.6" stroke-linejoin="round"/>
+                    <!-- Nose Cone Line -->
+                    <path d="M69 44 Q 80 48 91 44" stroke="#818CF8" stroke-width="1.2"/>
+                    <!-- Window -->
+                    <circle cx="80" cy="66" r="8.5" fill="#13192E" stroke="#7DD3FC" stroke-width="1.5"/>
+                    <circle cx="80" cy="66" r="3" stroke="#E0F2FE" stroke-width="1" opacity="0.6"/>
+                    <!-- Left & Right Fins -->
+                    <path d="M66 86 L 50 108 L 66 104" fill="#0B0F1E" stroke="#818CF8" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path d="M94 86 L 110 108 L 94 104" fill="#0B0F1E" stroke="#818CF8" stroke-width="1.5" stroke-linejoin="round"/>
+                    <!-- Thruster Nozzle -->
+                    <path d="M72 106 L 69 114 L 91 114 L 88 106" stroke="#94A3B8" stroke-width="1.4" stroke-linejoin="round"/>
+                    <!-- Minimalist Exhaust / Trajectory Lines -->
+                    <path d="M80 120 L 80 144" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 4"/>
+                    <path d="M73 122 L 70 136" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+                    <path d="M87 122 L 90 136" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+                </g>
+            </svg>
+        </div>
+
+        <div class="max-w-2xl w-full text-center flex flex-col items-center justify-center z-10">
+            
+            <!-- Main Title: MindSpace -->
+            <h1 class="font-orbitron font-bold text-5xl sm:text-7xl tracking-tight text-slate-100 title-glow mb-6 select-none">
+                MindSpace
+            </h1>
+
+            <!-- Subtitle inside Space Bubble / Box -->
+            <div class="space-bubble rounded-full px-6 sm:px-8 py-3.5 mb-10">
+                <p class="font-chakra font-medium text-sm sm:text-base md:text-lg tracking-normal text-indigo-200">
+                    Ringkasan Materi Hukum Administrasi Negara
+                </p>
+            </div>
+
+            <!-- Centered Explore Materi Button -->
+            <button onclick="navigateTo('view-hub')" class="btn-space group inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-chakra font-semibold text-sm sm:text-base tracking-wide cursor-pointer">
+                <span>Explore Materi</span>
+                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                </svg>
+            </button>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: LAMAN DAFTAR MATERI (HUB - GANTIKAN TEKS AWAL DI TENGAH)      -->
+    <!-- ===================================================================== -->
+    <section id="view-hub" class="view-section flex-view min-h-screen items-center justify-center px-4 sm:px-6 lg:px-8 py-12">
+        <div class="max-w-4xl w-full mx-auto">
+            
+            <!-- Minimal Top Bar -->
+            <div class="flex items-center justify-between gap-4 mb-8">
+                <div>
+                    <h2 class="font-orbitron font-bold text-2xl sm:text-3xl text-slate-100 tracking-tight">
+                        Daftar Materi
+                    </h2>
+                    <p class="text-slate-400 mt-1 text-xs sm:text-sm">
+                        Pilih salah satu materi untuk membaca ringkasannya.
+                    </p>
+                </div>
+                <button onclick="navigateTo('view-landing')" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-space-800/80 hover:bg-space-700 border border-slate-700/80 text-slate-300 hover:text-white text-xs font-medium transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    <span>MindSpace</span>
+                </button>
+            </div>
+
+            <!-- 4 Module Buttons Grid (1 Materi = 1 Button & Laman) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                
+                <!-- Button Materi 1 -->
+                <button onclick="navigateTo('view-materi-1')" class="module-btn cosmic-card rounded-2xl p-6 text-left flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <span class="inline-block text-xs px-2.5 py-1 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-400/25 mb-4">
+                            01 // KONSEP DASAR
+                        </span>
+                        <h3 class="font-orbitron font-bold text-base sm:text-lg text-slate-100 group-hover:text-indigo-300 transition mb-2.5 leading-snug">
+                            Konsep Tindakan Pemerintah (Administrasi) dalam HAN
+                        </h3>
+                        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-5">
+                            Definisi doktrin & UU AP, unsur tindakan, perluasan subjek pejabat TUN, klasifikasi bentuk tindakan, serta Fikih Siyasah.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-3.5 border-t border-slate-800">
+                        <span class="text-xs text-slate-500">4 Bagian</span>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-300 group-hover:translate-x-1 transition-transform">
+                            Buka Materi →
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Button Materi 2 -->
+                <button onclick="navigateTo('view-materi-2')" class="module-btn cosmic-card rounded-2xl p-6 text-left flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <span class="inline-block text-xs px-2.5 py-1 rounded-md bg-sky-500/15 text-sky-300 border border-sky-400/25 mb-4">
+                            02 // INSTRUMEN
+                        </span>
+                        <h3 class="font-orbitron font-bold text-base sm:text-lg text-slate-100 group-hover:text-sky-300 transition mb-2.5 leading-snug">
+                            Instrumen Hukum Administrasi & Administrasi Islam
+                        </h3>
+                        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-5">
+                            Regeling, Beleidsregel, Beschikking, Plan, Perizinan, AUPB, keputusan fiktif, serta instrumen & lembaga Administrasi Islam.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-3.5 border-t border-slate-800">
+                        <span class="text-xs text-slate-500">7 Bagian</span>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 group-hover:translate-x-1 transition-transform">
+                            Buka Materi →
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Button Materi 3 -->
+                <button onclick="navigateTo('view-materi-3')" class="module-btn cosmic-card rounded-2xl p-6 text-left flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <span class="inline-block text-xs px-2.5 py-1 rounded-md bg-violet-500/15 text-violet-300 border border-violet-400/25 mb-4">
+                            03 // PENGAWASAN
+                        </span>
+                        <h3 class="font-orbitron font-bold text-base sm:text-lg text-slate-100 group-hover:text-violet-300 transition mb-2.5 leading-snug">
+                            Pengawasan dan Akuntabilitas Pemerintahan
+                        </h3>
+                        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-5">
+                            Asas & prinsip pengawasan, internal (APIP) vs eksternal (BPK, Ombudsman, PTUN, DPR), 4 dimensi akuntabilitas & Good Governance.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-3.5 border-t border-slate-800">
+                        <span class="text-xs text-slate-500">4 Bagian</span>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-300 group-hover:translate-x-1 transition-transform">
+                            Buka Materi →
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Button Materi 4 -->
+                <button onclick="navigateTo('view-materi-4')" class="module-btn cosmic-card rounded-2xl p-6 text-left flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <span class="inline-block text-xs px-2.5 py-1 rounded-md bg-purple-500/15 text-purple-300 border border-purple-400/25 mb-4">
+                            04 // SENGKETA & KEADILAN
+                        </span>
+                        <h3 class="font-orbitron font-bold text-base sm:text-lg text-slate-100 group-hover:text-purple-300 transition mb-2.5 leading-snug">
+                            Upaya Administratif & Qādhi al-Mazālim
+                        </h3>
+                        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-5">
+                            Keberatan & banding administratif, lembaga sektoral, tahapan gugatan PTUN (KTUN & tindakan faktual), dan Qādhi al-Mazālim.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-3.5 border-t border-slate-800">
+                        <span class="text-xs text-slate-500">4 Bagian</span>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-300 group-hover:translate-x-1 transition-transform">
+                            Buka Materi →
+                        </span>
+                    </div>
+                </button>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: LAMAN MATERI 1 - KONSEP TINDAKAN PEMERINTAH                   -->
+    <!-- ===================================================================== -->
+    <section id="view-materi-1" class="view-section min-h-screen pb-16">
+        <!-- Sticky Top Bar -->
+        <div class="sticky top-0 z-30 bg-space-950/90 backdrop-blur-md border-b border-slate-800 px-4 py-3.5">
+            <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+                <button onclick="navigateTo('view-hub')" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-space-800 hover:bg-space-700 border border-slate-700 text-slate-200 font-chakra text-xs font-semibold transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    <span>Daftar Materi</span>
+                </button>
+                <span class="font-mono-tech text-xs text-indigo-300">MATERI 01</span>
+            </div>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+            <!-- Hero Header Materi -->
+            <div class="cosmic-card rounded-2xl p-6 sm:p-8 border-l-4 border-l-indigo-400">
+                <span class="font-mono-tech text-xs text-indigo-300 uppercase">// MODUL 01 — HUKUM ADMINISTRASI NEGARA</span>
+                <h1 class="font-orbitron font-bold text-2xl sm:text-3xl text-white mt-2 mb-4">
+                    Konsep Tindakan Pemerintah (Administrasi) dalam HAN
+                </h1>
+                <div class="p-4 rounded-xl bg-purple-950/40 border border-purple-500/30 text-sm text-purple-100">
+                    <strong class="font-orbitron text-xs text-purple-300 uppercase tracking-wider block mb-1">Pertanyaan Pemantik:</strong>
+                    Ketika wali kota menutup sementara pasar karena pandemi, apakah itu keputusan hukum, kebijakan politik, atau tindakan administratif?
+                </div>
+            </div>
+
+            <!-- 1. Definisi & Unsur -->
+            <article class="cosmic-card rounded-2xl p-6 sm:p-7 space-y-5">
+                <h2 class="font-orbitron font-bold text-xl text-cyan-300 flex items-center gap-3">
+                    <span class="font-mono-tech text-sm px-2.5 py-1 rounded bg-cyan-500/15 border border-cyan-400/30">01</span>
+                    Definisi & Unsur Tindakan Administrasi
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-space-900/70 border border-slate-700/60">
+                        <h3 class="font-orbitron text-sm font-bold text-purple-300 mb-2">Menurut Doktrin</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-300">
+                            <li><strong class="text-white">Van Wijk & Konijnenbelt:</strong> Perbuatan hukum publik oleh organ pemerintahan dalam menjalankan fungsi pemerintahan.</li>
+                            <li><strong class="text-white">Philipus M. Hadjon:</strong> Perbuatan pemerintah yang menimbulkan akibat hukum publik.</li>
+                            <li><strong class="text-white">Indroharto:</strong> Setiap perbuatan alat pemerintahan dalam rangka menjalankan fungsi pemerintahan.</li>
+                            <li><strong class="text-white">C. van Vollenhoven (Bestuurhandeling):</strong> Tindakan pemeliharaan kepentingan negara dan rakyat secara spontan atau tersendiri oleh penguasa tinggi maupun rendahan.</li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-xl bg-cyan-950/30 border border-cyan-500/30">
+                            <h3 class="font-orbitron text-sm font-bold text-cyan-300 mb-2">Menurut UU No. 30 Tahun 2014 (Pasal 1 angka 8)</h3>
+                            <p class="text-sm text-slate-200 italic">
+                                “Keputusan dan/atau tindakan yang dilakukan oleh badan dan/atau pejabat pemerintahan dalam penyelenggaraan pemerintahan.”
+                            </p>
+                            <p class="text-xs text-cyan-300 mt-2 font-mono-tech">Catatan: Tindakan = segala bentuk kegiatan nyata selain keputusan tertulis.</p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-space-900/70 border border-slate-700/60">
+                            <h3 class="font-orbitron text-sm font-bold text-purple-300 mb-2">Unsur-Unsur Tindakan Pemerintah</h3>
+                            <ol class="list-decimal list-inside space-y-1 text-sm text-slate-300">
+                                <li>Dilaksanakan oleh alat administrasi negara (<em>bestuurorgan</em>).</li>
+                                <li>Meliputi pula perbuatan di luar lapangan HAN.</li>
+                                <li>Menimbulkan akibat hukum dalam lapangan administrasi.</li>
+                                <li>Bertujuan untuk urusan kepentingan negara dan rakyat.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 2. Karakteristik & Subjek Fungsi Pemerintahan -->
+            <article class="cosmic-card rounded-2xl p-6 sm:p-7 space-y-5">
+                <h2 class="font-orbitron font-bold text-xl text-cyan-300 flex items-center gap-3">
+                    <span class="font-mono-tech text-sm px-2.5 py-1 rounded bg-cyan-500/15 border border-cyan-400/30">02</span>
+                    Karakteristik & Perluasan Subjek Pejabat TUN
+                </h2>
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                    Fungsi pemerintahan tidak hanya dijalankan oleh organ eksekutif resmi. Badan hukum perdata dapat memperoleh kewenangan publik melalui <strong class="text-cyan-300">hubungan istimewa</strong> (undang-undang, penugasan, konsesi, subsidi, atau hak monopoli). Prinsip utamanya: <strong class="text-white">yang menentukan adalah fungsi yang dijalankan, bukan bentuk badan hukumnya.</strong>
+                </p>
+
+                <div class="p-4 rounded-xl bg-space-900/60 border border-slate-700/60">
+                    <h3 class="font-orbitron text-sm font-bold text-purple-300 mb-2">Cara Pelaksanaan Menurut Utrecht:</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-300">
+                        <div>• Oleh administrasi negara itu sendiri</div>
+                        <div>• Badan hukum berdasar hubungan istimewa (monopoli)</div>
+                        <div>• Swasta penyelenggara kepentingan umum (konsesi/izin)</div>
+                        <div>• Badan hukum penerima subsidi pemerintah (Yayasan Pendidikan)</div>
+                        <div>• Kerja sama pemerintah & subjek lain (wakil di dewan direksi)</div>
+                        <div>• Yayasan / Koperasi yang didirikan atau diawasi pemerintah</div>
+                        <div>• Perusahaan negara (seperti PLN)</div>
+                    </div>
+                </div>
+
+                <!-- Table Perluasan Subjek -->
+                <div class="overflow-x-auto rounded-xl border border-cyan-500/20">
+                    <table class="w-full text-left text-sm space-table">
+                        <thead>
+                            <tr>
+                                <th class="p-3.5">Lembaga</th>
+                                <th class="p-3.5">Bentuk Hukum</th>
+                                <th class="p-3.5">Dasar Hubungan Istimewa</th>
+                                <th class="p-3.5">Tindakan Bernilai Keputusan TUN</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-slate-300">
+                            <tr>
+                                <td class="p-3.5 font-semibold text-white">Perum Peruri</td>
+                                <td class="p-3.5">Perum (BUMN)</td>
+                                <td class="p-3.5">Penugasan eksklusif cetak uang (UU Mata Uang)</td>
+                                <td class="p-3.5">Penetapan pelaksanaan pencetakan uang</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-semibold text-white">PT PLN (Persero)</td>
+                                <td class="p-3.5">Persero (BUMN)</td>
+                                <td class="p-3.5">Penyediaan listrik kepentingan umum dengan hak prioritas</td>
+                                <td class="p-3.5">Pemutusan aliran & tagihan susulan (P2TL) — <em>diperdebatkan di pengadilan</em></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-semibold text-white">PT Jasa Raharja</td>
+                                <td class="p-3.5">Persero (BUMN)</td>
+                                <td class="p-3.5">Pengelola dana pertanggungan wajib (UU 33 & 34/1964)</td>
+                                <td class="p-3.5">Penetapan diterima/ditolaknya klaim santunan</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-semibold text-white">Perum Bulog</td>
+                                <td class="p-3.5">Perum (BUMN)</td>
+                                <td class="p-3.5">Penugasan stabilisasi pangan & cadangan beras</td>
+                                <td class="p-3.5">Penetapan pelaksanaan stabilisasi pangan</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-semibold text-white">PT Pertamina</td>
+                                <td class="p-3.5">Persero (BUMN)</td>
+                                <td class="p-3.5">Penugasan penyediaan BBM tertentu</td>
+                                <td class="p-3.5">Penetapan penyaluran BBM penugasan</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-semibold text-white">Perumda Air Minum</td>
+                                <td class="p-3.5">Perumda (ex PDAM)</td>
+                                <td class="p-3.5">Penyelenggara tunggal layanan air minum wilayah</td>
+                                <td class="p-3.5">Pemutusan sambungan & penetapan tarif pelanggan</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-semibold text-white">Badan Usaha Jalan Tol</td>
+                                <td class="p-3.5">Persero / Swasta</td>
+                                <td class="p-3.5">Konsesi pengusahaan jalan tol dari pemerintah</td>
+                                <td class="p-3.5">Tindakan pengoperasian tol berdasarkan konsesi</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <!-- 3. Klasifikasi Bentuk Tindakan Administrasi -->
+            <article class="cosmic-card rounded-2xl p-6 sm:p-7 space-y-5">
+                <h2 class="font-orbitron font-bold text-xl text-cyan-300 flex items-center gap-3">
+                    <span class="font-mono-tech text-sm px-2.5 py-1 rounded bg-cyan-500/15 border border-cyan-400/30">03</span>
+                    Klasifikasi Bentuk Tindakan Administrasi
+                </h2>
+
+                <div class="overflow-x-auto rounded-xl border border-cyan-500/20">
+                    <table class="w-full text-left text-sm space-table">
+                        <thead>
+                            <tr>
+                                <th class="p-3.5">Jenis Tindakan</th>
+                                <th class="p-3.5">Ciri Utama</th>
+                                <th class="p-3.5">Contoh Hukum Positif</th>
+                                <th class="p-3.5">Padanan Fikih Siyasah</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-slate-300">
+                            <tr>
+                                <td class="p-3.5 font-semibold text-cyan-200">Beschikking (Keputusan Individual)</td>
+                                <td class="p-3.5">Konkret, individual, final, menimbulkan hak/kewajiban tertentu</td>
+                                <td class="p-3.5">SK pengangkatan, izin usaha, SK sanksi</td>
+                                <td class="p-3.5"><em>Tasharruf al-imām al-juz’ī</em> (tindakan terhadap individu)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-semibold text-cyan-200">Regeling (PUU) & Beleidsregel</td>
+                                <td class="p-3.5">Abstrak, umum, berlaku terus-menerus</td>
+                                <td class="p-3.5">Perda, Peraturan Menteri, Surat Edaran</td>
+                                <td class="p-3.5"><em>Al-Aḥkām al-sulṭāniyyah</em> (ketetapan umum penguasa)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-semibold text-cyan-200">Perbuatan Materiil (Faktual)</td>
+                                <td class="p-3.5">Tindakan nyata yang menimbulkan akibat faktual, bukan hukum langsung</td>
+                                <td class="p-3.5">Penertiban, penyemprotan, penutupan jalan</td>
+                                <td class="p-3.5"><em>Amal tanfīẓī</em> (pelaksanaan nyata pemerintah)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-semibold text-cyan-200">Kebijakan Publik (Beleid)</td>
+                                <td class="p-3.5">Strategis, politis-administratif, tidak langsung berakibat hukum</td>
+                                <td class="p-3.5">Penyesuaian subsidi, proyek prioritas nasional</td>
+                                <td class="p-3.5"><em>Siyasah syar’iyyah</em> (berdasar maslahah mursalah)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <!-- 4. Integrasi Etika & Fikih Siyasah -->
+            <article class="cosmic-card rounded-2xl p-6 sm:p-7 bg-gradient-to-br from-purple-950/40 to-space-900/90 border-purple-500/35">
+                <h2 class="font-orbitron font-bold text-xl text-purple-300 flex items-center gap-3 mb-4">
+                    <span class="font-mono-tech text-sm px-2.5 py-1 rounded bg-purple-500/20 border border-purple-400/35">04</span>
+                    Integrasi Nilai Etika & Fikih Siyasah
+                </h2>
+                <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-4">
+                    Dalam fikih siyasah, tindakan administrasi dipahami sebagai <em>tasharruf al-imam</em> yang wajib berorientasi pada kemaslahatan umum. Tindakan penguasa sah selama tidak melanggar syariat dan prinsip keadilan.
+                </p>
+                <div class="p-4 rounded-xl bg-space-950/70 border border-purple-400/40 text-center">
+                    <p class="font-orbitron text-base sm:text-lg text-cyan-300 tracking-wide">“Tasharruf al-imam manūṭun bi al-maslahah”</p>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">— Tindakan penguasa terhadap rakyat harus selalu terikat pada kemaslahatan —</p>
+                </div>
+            </article>
+
+            <!-- Bottom Navigation -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-cyan-500/20">
+                <button onclick="navigateTo('view-hub')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-space-800 hover:bg-space-700 border border-cyan-400/35 text-cyan-300 font-orbitron text-xs font-bold tracking-wider transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    Kembali ke Daftar Materi
+                </button>
+                <button onclick="navigateTo('view-materi-2')" class="btn-space inline-flex items-center gap-2 px-5 py-3 rounded-xl font-orbitron text-xs font-bold tracking-wider text-white cursor-pointer">
+                    Lanjut: Materi 02
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: LAMAN MATERI 2 - INSTRUMEN HAN & ADMINISTRASI ISLAM           -->
+    <!-- ===================================================================== -->
+    <section id="view-materi-2" class="view-section min-h-screen pb-16">
+        <!-- Sticky Top Bar -->
+        <div class="sticky top-0 z-30 bg-space-950/90 backdrop-blur-md border-b border-slate-800 px-4 py-3.5">
+            <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+                <button onclick="navigateTo('view-hub')" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-space-800 hover:bg-space-700 border border-slate-700 text-slate-200 font-chakra text-xs font-semibold transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    <span>Daftar Materi</span>
+                </button>
+                <span class="font-mono-tech text-xs text-sky-300">MATERI 02</span>
+            </div>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+            <!-- Hero Header -->
+            <div class="cosmic-card rounded-2xl p-6 sm:p-8 border-l-4 border-l-sky-400">
+                <span class="font-mono-tech text-xs text-sky-300 uppercase">// MODUL 02 — HUKUM ADMINISTRASI NEGARA</span>
+                <h1 class="font-orbitron font-bold text-2xl sm:text-3xl text-white mt-2 mb-4">
+                    Instrumen Hukum Administrasi & Administrasi Islam
+                </h1>
+                <div class="p-4 rounded-xl bg-cyan-950/35 border border-cyan-500/30 text-sm text-slate-200">
+                    <strong class="font-orbitron text-xs text-cyan-300 uppercase tracking-wider block mb-1">Kasus Pemantik — Larangan Cantrang:</strong>
+                    Permen KP 2/2015 melarang cantrang, namun pelaksanaannya berulang kali ditunda lewat <em>Surat Edaran Menteri</em>. Bolehkah Surat Edaran (beleidsregel) menunda berlakunya Peraturan Menteri (regeling)?
+                </div>
+            </div>
+
+            <!-- Peta Instrumen -->
+            <article class="cosmic-card rounded-2xl p-6 sm:p-7 space-y-5">
+                <h2 class="font-orbitron font-bold text-xl text-cyan-300 flex items-center gap-3">
+                    <span class="font-mono-tech text-sm px-2.5 py-1 rounded bg-cyan-500/15 border border-cyan-400/30">01</span>
+                    Peta Instrumen Hukum Administrasi
+                </h2>
+                <div class="overflow-x-auto rounded-xl border border-cyan-500/20">
+                    <table class="w-full text-left text-sm space-table">
+                        <thead>
+                            <tr>
+                                <th class="p-3">Instrumen</th>
+                                <th class="p-3">Sifat Norma</th>
+                                <th class="p-3">Bentuk Umum</th>
+                                <th class="p-3">Dasar Utama</th>
+                                <th class="p-3">Jalur Pengujian</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-slate-300">
+                            <tr>
+                                <td class="p-3 font-semibold text-white">Peraturan (Regeling)</td>
+                                <td class="p-3">Umum-abstrak, mengikat keluar</td>
+                                <td class="p-3">UU, PP, Perpres, Perda, Permen</td>
+                                <td class="p-3">UU 12/2011 jo. UU 13/2022</td>
+                                <td class="p-3">MK (UU), MA (di bawah UU)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-white">Peraturan Kebijakan (Beleidsregel)</td>
+                                <td class="p-3">Umum, lahir dari diskresi, mengikat ke dalam</td>
+                                <td class="p-3">SE, pedoman, instruksi, juknis</td>
+                                <td class="p-3">UU 30/2014 (diskresi)</td>
+                                <td class="p-3">Diuji tidak langsung lewat tindakan pelaksana</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-white">Keputusan (Beschikking)</td>
+                                <td class="p-3">Konkret-individual-final</td>
+                                <td class="p-3">SK, penetapan</td>
+                                <td class="p-3">UU 51/2009; UU 30/2014</td>
+                                <td class="p-3">Upaya administratif → PTUN</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-white">Rencana (Plan)</td>
+                                <td class="p-3">Campuran: kebijakan & norma</td>
+                                <td class="p-3">RTRW, RDTR, RPJMN/D</td>
+                                <td class="p-3">UU 25/2004; UU 26/2007</td>
+                                <td class="p-3">Sesuai bentuk hukum (MA / PTUN)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-white">Perizinan</td>
+                                <td class="p-3">Membolehkan hal yang dilarang</td>
+                                <td class="p-3">Izin, dispensasi, lisensi, konsesi, NIB</td>
+                                <td class="p-3">UU 6/2023; OSS-RBA</td>
+                                <td class="p-3">Upaya administratif → PTUN</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-white">Instrumen Perdata</td>
+                                <td class="p-3">Hubungan hukum setara</td>
+                                <td class="p-3">Kontrak pengadaan, KPBU, sewa aset</td>
+                                <td class="p-3">KUHPerdata; Perpres Pengadaan</td>
+                                <td class="p-3">PN/Arbitrase; SK pendahuluan ke PTUN</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <!-- Regeling & Beleidsregel -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <article class="cosmic-card rounded-2xl p-6 space-y-4">
+                    <h2 class="font-orbitron font-bold text-lg text-cyan-300">02. Peraturan (Regeling)</h2>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li><strong class="text-white">Ciri:</strong> Umum, abstrak, mengikat keluar, berjenjang (<em>lex superior, specialis, posterior</em>).</li>
+                        <li><strong class="text-white">Hierarki (Pasal 7 UU 12/2011):</strong> UUD 1945, TAP MPR, UU/Perppu, PP, Perpres, Perda Provinsi, Perda Kab/Kota.</li>
+                        <li><strong class="text-white">Sumber Wewenang:</strong> Atribusi (asli dari UUD/UU) dan Delegasi (pelimpahan tegas; tanggung jawab beralih, tidak boleh sub-delegasi tanpa izin).</li>
+                        <li><strong class="text-white">Teori:</strong> Jenjang norma (Kelsen, Nawiasky, Attamimi — Pancasila sebagai <em>Staatsfundamentalnorm</em>) & Asas Legalitas.</li>
+                        <li><strong class="text-white">Pengawasan Perda:</strong> Pasca Putusan MK 137/2015 & 56/2016, pembatalan Perda hanya oleh MA, pusat hanya pengawasan preventif.</li>
+                    </ul>
+                </article>
+
+                <article class="cosmic-card rounded-2xl p-6 space-y-4">
+                    <h2 class="font-orbitron font-bold text-lg text-purple-300">03. Peraturan Kebijakan (Beleidsregel)</h2>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li><strong class="text-white">Hakikat:</strong> Lahir dari diskresi (<em>freies Ermessen</em>), tidak masuk hierarki Pasal 7 UU 12/2011.</li>
+                        <li><strong class="text-white">Daya Ikat:</strong> Mengikat ke dalam (aparatur), berdampak keluar secara tidak langsung; tidak boleh ciptakan kewajiban baru bagi warga.</li>
+                        <li><strong class="text-white">Syarat Diskresi (UU 30/2014 Ps. 22–24):</strong> Peraturan memberi pilihan/tidak lengkap/stagnasi; harus sesuai tujuan, AUPB, alasan objektif, bebas konflik kepentingan, iktikad baik.</li>
+                        <li><strong class="text-white">Catatan UU Cipta Kerja (UU 6/2023):</strong> Menghapus syarat "tidak bertentangan dengan ketentuan PUU" dalam Pasal 24.</li>
+                    </ul>
+                </article>
+            </div>
+
+            <!-- Beschikking (KTUN) -->
+            <article class="cosmic-card rounded-2xl p-6 sm:p-7 space-y-5">
+                <h2 class="font-orbitron font-bold text-xl text-cyan-300 flex items-center gap-3">
+                    <span class="font-mono-tech text-sm px-2.5 py-1 rounded bg-cyan-500/15 border border-cyan-400/30">04</span>
+                    Keputusan Tata Usaha Negara (Beschikking)
+                </h2>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    Unsur KTUN: <strong class="text-white">Penetapan tertulis</strong> (termasuk elektronik/OSS Ps. 38 UU AP), oleh <strong class="text-white">Badan/Pejabat</strong>, bersifat <strong class="text-white">Konkret, Individual, Final</strong>, dan menimbulkan <strong class="text-white">Akibat Hukum</strong>. Pasal 87 UU AP memperluas maknanya mencakup tindakan faktual, lembaga legislatif/yudikatif, dan potensi akibat hukum.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div class="p-4 rounded-xl bg-space-900/70 border border-slate-700/60">
+                        <h3 class="font-orbitron text-xs font-bold text-cyan-300 uppercase mb-2">Syarat Sah & 3 Cacat (Ps. 52)</h3>
+                        <ul class="space-y-1.5 text-slate-300">
+                            <li>• <strong class="text-white">Wewenang:</strong> Cacat wewenang (melampaui, campur aduk, sewenang-wenang)</li>
+                            <li>• <strong class="text-white">Prosedur:</strong> Cacat prosedur</li>
+                            <li>• <strong class="text-white">Substansi:</strong> Cacat substansi</li>
+                        </ul>
+                        <p class="text-xs text-purple-300 mt-2">Asas <em>praesumptio iustae causa</em>: tetap sah sampai dibatalkan.</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-space-900/70 border border-slate-700/60">
+                        <h3 class="font-orbitron text-xs font-bold text-cyan-300 uppercase mb-2">8 AUPB (Ps. 10 UU AP)</h3>
+                        <p class="text-slate-300 leading-relaxed">
+                            Kepastian hukum, kemanfaatan, ketidakberpihakan, <strong class="text-white">kecermatan</strong>, <strong class="text-white">tidak menyalahgunakan kewenangan</strong>, keterbukaan, kepentingan umum, dan pelayanan yang baik.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-space-900/70 border border-slate-700/60">
+                        <h3 class="font-orbitron text-xs font-bold text-cyan-300 uppercase mb-2">Keputusan Fiktif</h3>
+                        <ul class="space-y-1.5 text-slate-300">
+                            <li>• <strong class="text-white">Fiktif Negatif (Ps. 3 UU PTUN):</strong> Diam dianggap menolak.</li>
+                            <li>• <strong class="text-white">Fiktif Positif (Ps. 53 UU AP):</strong> Diam dianggap mengabulkan (<em>lex silencio positivo</em>). UU Ciptaker menghapus permohonan penetapannya ke PTUN.</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Perencanaan & Perizinan -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <article class="cosmic-card rounded-2xl p-6 space-y-3">
+                    <h2 class="font-orbitron font-bold text-lg text-cyan-300">05. Perencanaan (Het Plan)</h2>
+                    <p class="text-sm text-slate-300">Rangkaian tindakan untuk mewujudkan keadaan masa depan (RPJPN/RPJMN, RPJPD/RPJMD, RTRW, RDTR). Sifat hukumnya bergantung bentuknya (Perda → MA; Keputusan → PTUN 90 hari).</p>
+                    <div class="p-3 rounded-lg bg-cyan-950/30 border border-cyan-500/25 text-xs text-cyan-200">
+                        <strong>Filter Perizinan:</strong> Kepatuhan tata ruang kini menjadi syarat dasar lewat <strong>KKPR</strong> (Kesesuaian Kegiatan Pemanfaatan Ruang).
+                    </div>
+                </article>
+
+                <article class="cosmic-card rounded-2xl p-6 space-y-3">
+                    <h2 class="font-orbitron font-bold text-lg text-purple-300">06. Perizinan (Vergunning)</h2>
+                    <p class="text-sm text-slate-300">Pengendalian preventif (fungsi pengarah & ketertiban) berbasis risiko (OSS-RBA). Empat bentuk utama:</p>
+                    <ul class="text-sm text-slate-300 space-y-1">
+                        <li>• <strong class="text-white">Izin:</strong> Membolehkan hal yang dilarang (izin usaha/lingkungan)</li>
+                        <li>• <strong class="text-white">Dispensasi:</strong> Membebaskan kewajiban kasus tertentu</li>
+                        <li>• <strong class="text-white">Lisensi:</strong> Izin kegiatan komersial (penyiaran)</li>
+                        <li>• <strong class="text-white">Konsesi:</strong> Hak mengelola SDA/proyek dari pemerintah</li>
+                    </ul>
+                </article>
+            </div>
+
+            <!-- Instrumen Administrasi Islam -->
+            <article class="cosmic-card rounded-2xl p-6 sm:p-7 space-y-5 border-purple-500/35">
+                <h2 class="font-orbitron font-bold text-xl text-purple-300 flex items-center gap-3">
+                    <span class="font-mono-tech text-sm px-2.5 py-1 rounded bg-purple-500/20 border border-purple-400/35">07</span>
+                    Instrumen & Lembaga Administrasi Islam
+                </h2>
+                <div class="p-4 rounded-xl bg-purple-950/40 border border-purple-400/30 text-sm text-purple-100 italic">
+                    “Sesungguhnya Allah menyuruh kamu menyampaikan amanat kepada yang berhak menerimanya, dan apabila kamu menetapkan hukum di antara manusia, hendaklah kamu menetapkannya dengan adil.” — <strong>QS. Al-Nisā’ (4): 58</strong>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                    <div class="p-4 rounded-xl bg-space-900/70 border border-slate-700/60">
+                        <h3 class="font-orbitron text-xs font-bold text-cyan-300 uppercase mb-2">1. Siyāsah Shar‘iyyah (Regulasi)</h3>
+                        <p class="text-slate-300"><strong>Qānūn</strong> (UU), <strong>Tanzīmāt</strong> (Permen/regulasi teknis), <strong>Ta‘līmāt</strong> (SE/Juknis), <strong>Amr</strong> (ketetapan pemerintah).</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-space-900/70 border border-slate-700/60">
+                        <h3 class="font-orbitron text-xs font-bold text-cyan-300 uppercase mb-2">2. Iqtā’, Himā & Iḥyā’ al-Mawāt</h3>
+                        <p class="text-slate-300"><strong>Iqtā’</strong> (hak guna lahan/HGU/HGB), <strong>Himā</strong> (kawasan lindung/konservasi), <strong>Iḥyā’ al-mawāt</strong> (kelola tanah mati/reforma agraria).</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-space-900/70 border border-slate-700/60">
+                        <h3 class="font-orbitron text-xs font-bold text-cyan-300 uppercase mb-2">3. Hisbah & Ta’zīr</h3>
+                        <p class="text-slate-300"><strong>Hisbah (al-Muhtasib)</strong>: pengawas pasar, takar-timbang, ketertiban (mirip Satpol PP, BPOM, KPPU). <strong>Ta’zīr</strong>: sanksi administratif fleksibel (teguran, denda, cabut izin).</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-space-900/70 border border-slate-700/60">
+                        <h3 class="font-orbitron text-xs font-bold text-cyan-300 uppercase mb-2">4. Qādhi al-Mazālim & Aqd</h3>
+                        <p class="text-slate-300"><strong>Qādhi al-Mazālim</strong>: peradilan korektif atas penguasa (PTUN + Ombudsman). <strong>Aqd</strong>: kontrak publik (<em>ijarah, istijrār, wakalah, iqālah</em>).</p>
+                    </div>
+                </div>
+
+                <!-- Table Lembaga Islam -->
+                <div class="overflow-x-auto rounded-xl border border-purple-500/25">
+                    <table class="w-full text-left text-sm space-table">
+                        <thead>
+                            <tr>
+                                <th class="p-3">Lembaga Islam</th>
+                                <th class="p-3">Fungsi</th>
+                                <th class="p-3">Padanan Modern</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-slate-300">
+                            <tr><td class="p-3 font-semibold text-white">Wizārah</td><td class="p-3">Kementerian</td><td class="p-3">Kemenkeu, Kemendagri, dll</td></tr>
+                            <tr><td class="p-3 font-semibold text-white">Diwan & Baitul Mal</td><td class="p-3">Departemen & fiskal negara</td><td class="p-3">Kemenkeu, BPK, DJP, Bappenas</td></tr>
+                            <tr><td class="p-3 font-semibold text-white">Hisbah</td><td class="p-3">Pengawasan sosial & ekonomi</td><td class="p-3">Satpol PP, BPOM, KPPU, Ombudsman</td></tr>
+                            <tr><td class="p-3 font-semibold text-white">Qādhi al-Mazālim</td><td class="p-3">Koreksi penyalahgunaan kekuasaan</td><td class="p-3">PTUN, Ombudsman</td></tr>
+                            <tr><td class="p-3 font-semibold text-white">Wilayah al-Qudhah</td><td class="p-3">Peradilan umum</td><td class="p-3">Mahkamah Agung</td></tr>
+                            <tr><td class="p-3 font-semibold text-white">Wulat / Amir</td><td class="p-3">Kepala wilayah daerah</td><td class="p-3">Pemda (Gubernur / Bupati)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <!-- Bottom Navigation -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-cyan-500/20">
+                <button onclick="navigateTo('view-hub')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-space-800 hover:bg-space-700 border border-cyan-400/35 text-cyan-300 font-orbitron text-xs font-bold tracking-wider transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    Kembali ke Daftar Materi
+                </button>
+                <div class="flex gap-3">
+                    <button onclick="navigateTo('view-materi-1')" class="px-4 py-3 rounded-xl bg-space-900 hover:bg-space-800 border border-slate-700 text-slate-300 font-orbitron text-xs font-bold cursor-pointer">← Materi 01</button>
+                    <button onclick="navigateTo('view-materi-3')" class="btn-space px-5 py-3 rounded-xl font-orbitron text-xs font-bold tracking-wider text-white cursor-pointer">Materi 03 →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 5: LAMAN MATERI 3 - PENGAWASAN & AKUNTABILITAS                   -->
+    <!-- ===================================================================== -->
+    <section id="view-materi-3" class="view-section min-h-screen pb-16">
+        <!-- Sticky Top Bar -->
+        <div class="sticky top-0 z-30 bg-space-950/90 backdrop-blur-md border-b border-slate-800 px-4 py-3.5">
+            <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+                <button onclick="navigateTo('view-hub')" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-space-800 hover:bg-space-700 border border-slate-700 text-slate-200 font-chakra text-xs font-semibold transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    <span>Daftar Materi</span>
+                </button>
+                <span class="font-mono-tech text-xs text-violet-300">MATERI 03</span>
+            </div>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+            <!-- Hero Header -->
+            <div class="cosmic-card rounded-2xl p-6 sm:p-8 border-l-4 border-l-violet-400">
+                <span class="font-mono-tech text-xs text-violet-300 uppercase">// MODUL 03 — HUKUM ADMINISTRASI NEGARA</span>
+                <h1 class="font-orbitron font-bold text-2xl sm:text-3xl text-white mt-2 mb-3">
+                    Pengawasan dan Akuntabilitas Pemerintahan
+                </h1>
+                <p class="text-sm sm:text-base text-slate-300">
+                    Pengawasan adalah sisi lain dari kewenangan: setiap wewenang yang diberikan hukum kepada pemerintah harus dapat diuji, dikoreksi, dan dipertanggungjawabkan.
+                </p>
+            </div>
+
+            <!-- 1. Konsep, Asas & Prinsip -->
+            <article class="cosmic-card rounded-2xl p-6 sm:p-7 space-y-5">
+                <h2 class="font-orbitron font-bold text-xl text-cyan-300 flex items-center gap-3">
+                    <span class="font-mono-tech text-sm px-2.5 py-1 rounded bg-cyan-500/15 border border-cyan-400/30">01</span>
+                    Konsep, Tujuan, Asas & Prinsip Pengawasan
+                </h2>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    Pengawasan memiliki 3 unsur utama: <strong class="text-white">standar (norma)</strong>, <strong class="text-white">penilaian tindakan</strong>, dan <strong class="text-white">tindakan korektif</strong>. Paulus Effendi Lotulung membedakan kontrol segi hukum (<em>rechtmatigheid</em> — fokus utama HAN) dan segi kemanfaatan (<em>doelmatigheid</em>).
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div class="p-4 rounded-xl bg-space-900/70 border border-slate-700/60">
+                        <h3 class="font-orbitron text-xs font-bold text-cyan-300 uppercase mb-2">Tujuan & Asas Pengawasan</h3>
+                        <ul class="space-y-1.5 text-slate-300">
+                            <li>• Menjamin legalitas & melindungi hak warga</li>
+                            <li>• Mencegah penyalahgunaan wewenang (Ps. 17–18 UU AP)</li>
+                            <li>• Menjaga efektivitas, efisiensi & umpan balik kebijakan</li>
+                            <li>• <strong class="text-white">Asas:</strong> Legalitas, Objektivitas/Independensi, Akuntabilitas, Keterbukaan, Proporsionalitas, dan AUPB.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-space-900/70 border border-slate-700/60">
+                        <h3 class="font-orbitron text-xs font-bold text-purple-300 uppercase mb-2">5 Prinsip Pengawasan</h3>
+                        <ul class="space-y-1.5 text-slate-300">
+                            <li>• <strong class="text-white">Preventif (a-priori) & Represif (a-posteriori)</strong></li>
+                            <li>• <strong class="text-white">Berkesinambungan</strong> dalam siklus anggaran/program</li>
+                            <li>• <strong class="text-white">Berbasis risiko</strong> pada area rawan penyimpangan</li>
+                            <li>• <strong class="text-white">Tindak lanjut</strong> agar memberi efek korektif nyata</li>
+                            <li>• <strong class="text-white">Partisipatif</strong> memberi ruang aduan masyarakat</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 2. Pengawasan Internal vs Eksternal -->
+            <article class="cosmic-card rounded-2xl p-6 sm:p-7 space-y-5">
+                <h2 class="font-orbitron font-bold text-xl text-cyan-300 flex items-center gap-3">
+                    <span class="font-mono-tech text-sm px-2.5 py-1 rounded bg-cyan-500/15 border border-cyan-400/30">02</span>
+                    Jenis Pengawasan: Internal vs Eksternal
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+                    <div class="p-5 rounded-xl bg-indigo-950/35 border border-indigo-500/35 space-y-2.5">
+                        <h3 class="font-orbitron font-bold text-indigo-300 text-base">Pengawasan Internal</h3>
+                        <p class="text-slate-300"><strong class="text-white">1. Melekat:</strong> Atasan langsung terhadap bawahan.</p>
+                        <p class="text-slate-300"><strong class="text-white">2. Fungsional (APIP - PP 60/2008):</strong> BPKP, Inspektorat Jenderal/Utama, Inspektorat Provinsi & Kab/Kota. Pasal 20 UU AP menugaskan APIP memeriksa dugaan penyalahgunaan wewenang.</p>
+                        <p class="text-slate-300"><strong class="text-white">3. Binwas Pusat atas Pemda:</strong> Kemendagri & Gubernur sebagai wakil Pemerintah Pusat.</p>
+                        <p class="text-xs text-amber-300 pt-2 border-t border-indigo-500/25">⚠️ Kelemahan klasik: Independensi, karena Inspektorat daerah secara struktural berada di bawah kepala daerah.</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-cyan-950/30 border border-cyan-500/35 space-y-2.5">
+                        <h3 class="font-orbitron font-bold text-cyan-300 text-base">Pengawasan Eksternal</h3>
+                        <p class="text-slate-300"><strong class="text-white">1. Legislatif:</strong> DPR (interpelasi, angket, menyatakan pendapat — Ps. 20A UUD) & DPRD (Perda, APBD, LKPJ).</p>
+                        <p class="text-slate-300"><strong class="text-white">2. Yudikatif:</strong> PTUN (KTUN & tindakan faktual), MA (uji materiil di bawah UU & Perda), MK (uji UU).</p>
+                        <p class="text-slate-300"><strong class="text-white">3. Lembaga Independen:</strong> BPK (keuangan negara), Ombudsman RI (pelayanan publik), Komisi Informasi, KPK.</p>
+                        <p class="text-slate-300"><strong class="text-white">4. Masyarakat:</strong> Warga, pers, LSM lewat aduan, permohonan informasi, dan gugatan.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 3. Akuntabilitas Pemerintahan -->
+            <article class="cosmic-card rounded-2xl p-6 sm:p-7 space-y-5">
+                <h2 class="font-orbitron font-bold text-xl text-cyan-300 flex items-center gap-3">
+                    <span class="font-mono-tech text-sm px-2.5 py-1 rounded bg-cyan-500/15 border border-cyan-400/30">03</span>
+                    Akuntabilitas Pemerintahan
+                </h2>
+                <p class="text-sm text-slate-300">
+                    Menurut <strong class="text-white">Mark Bovens (2007)</strong>, akuntabilitas memiliki 3 tahap: <span class="text-cyan-300">Informasi</span> (aktor menjelaskan) → <span class="text-purple-300">Debat</span> (forum bertanya) → <span class="text-pink-300">Konsekuensi</span> (sanksi/pembatalan/pemulihan).
+                </p>
+
+                <div class="overflow-x-auto rounded-xl border border-cyan-500/20">
+                    <table class="w-full text-left text-sm space-table">
+                        <thead>
+                            <tr>
+                                <th class="p-3">Dimensi</th>
+                                <th class="p-3">Kepada Siapa</th>
+                                <th class="p-3">Ukuran</th>
+                                <th class="p-3">Mekanisme & Contoh</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-slate-300">
+                            <tr><td class="p-3 font-semibold text-white">Hukum</td><td class="p-3">Pengadilan & penegak hukum</td><td class="p-3">Peraturan & AUPB</td><td class="p-3">Gugatan PTUN, uji materiil MA, Tipikor, ganti rugi</td></tr>
+                            <tr><td class="p-3 font-semibold text-white">Politik</td><td class="p-3">Rakyat via DPR/DPRD & pemilu</td><td class="p-3">Mandat & janji kebijakan</td><td class="p-3">Hak angket, interpelasi, LKPJ, pemilu</td></tr>
+                            <tr><td class="p-3 font-semibold text-white">Administratif</td><td class="p-3">Atasan & pengawas internal</td><td class="p-3">Prosedur, kinerja, disiplin</td><td class="p-3">SAKIP, laporan kinerja, pemeriksaan APIP, disiplin ASN</td></tr>
+                            <tr><td class="p-3 font-semibold text-white">Publik / Sosial</td><td class="p-3">Masyarakat luas, pers, LSM</td><td class="p-3">Responsivitas & kepuasan</td><td class="p-3">Keterbukaan informasi, survei, SP4N-LAPOR!, media</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                    <div class="p-4 rounded-xl bg-space-900/70 border border-slate-700/60">
+                        <h3 class="font-orbitron text-xs font-bold text-cyan-300 uppercase mb-1.5">Keuangan (BPK) & Kinerja (SAKIP)</h3>
+                        <p class="text-slate-300">Opini BPK: <strong>WTP, WDP, TW, TMP</strong> (Catatan: WTP hanya kewajaran laporan keuangan, <em>bukan jaminan bebas korupsi</em>). Kinerja diukur via <strong>SAKIP</strong> (Perpres 29/2014).</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-space-900/70 border border-slate-700/60">
+                        <h3 class="font-orbitron text-xs font-bold text-purple-300 uppercase mb-1.5">Tanggung Jawab Jabatan vs Pribadi</h3>
+                        <p class="text-slate-300">Kesalahan dalam wewenang sah = <strong>tanggung jawab jabatan (badan)</strong>. Jika ada penyalahgunaan wewenang / pidana = beralih menjadi <strong>tanggung jawab pribadi</strong> (Ps. 20 ayat 5–6 UU AP).</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 4. Instrumen Pengawasan & Good Governance -->
+            <article class="cosmic-card rounded-2xl p-6 sm:p-7 space-y-5">
+                <h2 class="font-orbitron font-bold text-xl text-cyan-300 flex items-center gap-3">
+                    <span class="font-mono-tech text-sm px-2.5 py-1 rounded bg-cyan-500/15 border border-cyan-400/30">04</span>
+                    Instrumen Pengawasan & Good Governance
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div class="p-4 rounded-xl bg-space-900/70 border border-slate-700/60 space-y-2">
+                        <h3 class="font-orbitron text-xs font-bold text-cyan-300 uppercase">Ombudsman RI (UU 37/2008)</h3>
+                        <p class="text-slate-300">Mengawasi maladministrasi pelayanan publik (termasuk BUMN/BUMD/swasta bertugas publik). Alur: Lapor → Verifikasi → Pemeriksaan/Investigasi (atau IAPS) → LAHP (tindakan korektif) → Rekomendasi wajib dilaksanakan (Ps. 38). Kelemahan: tidak punya daya eksekusi seperti pengadilan.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-space-900/70 border border-slate-700/60 space-y-2">
+                        <h3 class="font-orbitron text-xs font-bold text-purple-300 uppercase">Perluasan Kompetensi PTUN</h3>
+                        <p class="text-slate-300">Mencakup tindakan faktual, uji penyalahgunaan wewenang (Perma 4/2015), dan perbuatan melanggar hukum oleh penguasa / <em>OOD</em> (Perma 2/2019). Gugatan baru bisa diajukan <strong>setelah menempuh upaya administratif</strong> (Perma 6/2018).</p>
+                    </div>
+                </div>
+
+                <!-- 4 Prinsip Good Governance -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-sm pt-2">
+                    <div class="p-3.5 rounded-xl bg-cyan-950/30 border border-cyan-500/30">
+                        <div class="font-orbitron font-bold text-cyan-300 text-xs mb-1">TRANSPARANSI</div>
+                        <div class="text-xs text-slate-300">Komisi Informasi, PPID, UU 14/2008 KIP</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-purple-950/30 border border-purple-500/30">
+                        <div class="font-orbitron font-bold text-purple-300 text-xs mb-1">AKUNTABILITAS</div>
+                        <div class="text-xs text-slate-300">BPK, SAKIP, LKPJ, PTUN</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-indigo-950/30 border border-indigo-500/30">
+                        <div class="font-orbitron font-bold text-indigo-300 text-xs mb-1">EFEKTIVITAS</div>
+                        <div class="text-xs text-slate-300">Audit kinerja BPK, evaluasi APIP & SAKIP</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-fuchsia-950/30 border border-fuchsia-500/30">
+                        <div class="font-orbitron font-bold text-fuchsia-300 text-xs mb-1">INTEGRITAS</div>
+                        <div class="text-xs text-slate-300">LHKPN, gratifikasi, KPK, sistem merit ASN</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Bottom Navigation -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-cyan-500/20">
+                <button onclick="navigateTo('view-hub')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-space-800 hover:bg-space-700 border border-cyan-400/35 text-cyan-300 font-orbitron text-xs font-bold tracking-wider transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    Kembali ke Daftar Materi
+                </button>
+                <div class="flex gap-3">
+                    <button onclick="navigateTo('view-materi-2')" class="px-4 py-3 rounded-xl bg-space-900 hover:bg-space-800 border border-slate-700 text-slate-300 font-orbitron text-xs font-bold cursor-pointer">← Materi 02</button>
+                    <button onclick="navigateTo('view-materi-4')" class="btn-space px-5 py-3 rounded-xl font-orbitron text-xs font-bold tracking-wider text-white cursor-pointer">Materi 04 →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 6: LAMAN MATERI 4 - UPAYA ADMINISTRATIF & QADHI AL-MAZALIM       -->
+    <!-- ===================================================================== -->
+    <section id="view-materi-4" class="view-section min-h-screen pb-16">
+        <!-- Sticky Top Bar -->
+        <div class="sticky top-0 z-30 bg-space-950/90 backdrop-blur-md border-b border-slate-800 px-4 py-3.5">
+            <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+                <button onclick="navigateTo('view-hub')" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-space-800 hover:bg-space-700 border border-slate-700 text-slate-200 font-chakra text-xs font-semibold transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    <span>Daftar Materi</span>
+                </button>
+                <span class="font-mono-tech text-xs text-purple-300">MATERI 04</span>
+            </div>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+            <!-- Hero Header -->
+            <div class="cosmic-card rounded-2xl p-6 sm:p-8 border-l-4 border-l-purple-400">
+                <span class="font-mono-tech text-xs text-purple-300 uppercase">// MODUL 04 — HUKUM ADMINISTRASI NEGARA</span>
+                <h1 class="font-orbitron font-bold text-2xl sm:text-3xl text-white mt-2 mb-3">
+                    Upaya Administratif, PTUN & Qādhi al-Mazālim
+                </h1>
+                <p class="text-sm sm:text-base text-slate-300">
+                    Proses penyelesaian sengketa di dalam lingkungan Administrasi Pemerintahan (Pasal 1 angka 16 UU 30/2014) sebelum warga berperkara ke PTUN, beserta relevansi lembaga peradilan korektif Islam klasik.
+                </p>
+            </div>
+
+            <!-- 1. Dasar Hukum & Jenis -->
+            <article class="cosmic-card rounded-2xl p-6 sm:p-7 space-y-5">
+                <h2 class="font-orbitron font-bold text-xl text-cyan-300 flex items-center gap-3">
+                    <span class="font-mono-tech text-sm px-2.5 py-1 rounded bg-cyan-500/15 border border-cyan-400/30">01</span>
+                    Dasar Hukum & Jenis Upaya Administratif
+                </h2>
+                <div class="flex flex-wrap gap-2 text-xs font-mono-tech">
+                    <span class="px-3 py-1 rounded-full bg-space-800 border border-cyan-500/30 text-cyan-300">UU 30/2014 Ps. 75–78</span>
+                    <span class="px-3 py-1 rounded-full bg-space-800 border border-cyan-500/30 text-cyan-300">UU PTUN Ps. 48</span>
+                    <span class="px-3 py-1 rounded-full bg-space-800 border border-cyan-500/30 text-cyan-300">Perma 6/2018</span>
+                    <span class="px-3 py-1 rounded-full bg-space-800 border border-cyan-500/30 text-cyan-300">Peraturan Sektoral (ASN, Pajak, dll)</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div class="p-5 rounded-xl bg-cyan-950/30 border border-cyan-500/30 space-y-2">
+                        <h3 class="font-orbitron font-bold text-cyan-300">A. Keberatan Administratif</h3>
+                        <p class="text-slate-300">Diajukan kepada <strong class="text-white">pejabat yang mengeluarkan keputusan/tindakan itu sendiri</strong> (Internal Tahap 1).</p>
+                        <p class="text-xs text-slate-400">Contoh: Warga keberatan atas SK pencabutan izin oleh Kepala Dinas → diajukan kembali ke Kepala Dinas tersebut.</p>
+                    </div>
+                    <div class="p-5 rounded-xl bg-purple-950/35 border border-purple-500/30 space-y-2">
+                        <h3 class="font-orbitron font-bold text-purple-300">B. Banding Administratif</h3>
+                        <p class="text-slate-300">Diajukan kepada <strong class="text-white">atasan pejabat atau badan yang lebih tinggi</strong> setelah/selain keberatan (Internal Tahap 2).</p>
+                        <p class="text-xs text-slate-400">Contoh: Pegawai ASN tidak puas atas hukuman disiplin dari PPK → banding ke BPASN.</p>
+                    </div>
+                </div>
+
+                <!-- Table Lembaga Khusus Per Sektor -->
+                <div class="overflow-x-auto rounded-xl border border-cyan-500/20">
+                    <table class="w-full text-left text-sm space-table">
+                        <thead>
+                            <tr>
+                                <th class="p-3">Bidang / Sektor</th>
+                                <th class="p-3">Keberatan Kepada</th>
+                                <th class="p-3">Banding Kepada</th>
+                                <th class="p-3">Dasar Hukum</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-slate-300">
+                            <tr><td class="p-3 font-semibold text-white">Kepegawaian ASN</td><td class="p-3">Atasan PPK / Pejabat</td><td class="p-3">BPASN</td><td class="p-3">PP 79/2021</td></tr>
+                            <tr><td class="p-3 font-semibold text-white">Merek & Paten</td><td class="p-3">DJKI (penolakan)</td><td class="p-3">Komisi Banding Merek / Paten</td><td class="p-3">UU 20/2016, UU 13/2016</td></tr>
+                            <tr><td class="p-3 font-semibold text-white">Informasi Publik</td><td class="p-3">Atasan PPID</td><td class="p-3">Komisi Informasi</td><td class="p-3">UU 14/2008 Ps. 35–37</td></tr>
+                            <tr><td class="p-3 font-semibold text-white">Pengadaan Barang/Jasa</td><td class="p-3">Pokja Pemilihan (Sanggah)</td><td class="p-3">PA / KPA (Sanggah Banding)</td><td class="p-3">Perpres 16/2018 jo. 12/2021</td></tr>
+                            <tr><td class="p-3 font-semibold text-white">Perpajakan Pusat</td><td class="p-3">Ditjen Pajak (DJP)</td><td class="p-3">Pengadilan Pajak</td><td class="p-3">UU KUP Ps. 25 & 27</td></tr>
+                            <tr><td class="p-3 font-semibold text-white">Kepabeanan & Cukai</td><td class="p-3">Ditjen Bea & Cukai</td><td class="p-3">Pengadilan Pajak</td><td class="p-3">UU Kepabeanan & Cukai</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <!-- 2. Fungsi, Prosedur & PTUN -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <article class="cosmic-card rounded-2xl p-6 space-y-3 text-sm">
+                    <h2 class="font-orbitron font-bold text-lg text-cyan-300">02. Fungsi & Prosedur</h2>
+                    <ul class="space-y-2 text-slate-300">
+                        <li>• <strong class="text-white">4 Fungsi:</strong> Koreksi internal, filter sebelum ke PTUN (<em>admissibility</em>), perlindungan hak warga yang murah & cepat, serta efektivitas pemerintahan.</li>
+                        <li>• <strong class="text-white">Bentuk Pengajuan:</strong> Tertulis oleh warga yang dirugikan, memuat identitas, uraian keputusan/tindakan, alasan keberatan/banding, serta bukti pendukung.</li>
+                    </ul>
+                </article>
+
+                <article class="cosmic-card rounded-2xl p-6 space-y-3 text-sm">
+                    <h2 class="font-orbitron font-bold text-lg text-purple-300">03. PTUN: KTUN & Tindakan Faktual</h2>
+                    <ul class="space-y-2 text-slate-300">
+                        <li>• <strong class="text-white">Tahapan PTUN:</strong> Daftar gugatan (tenggat <strong>90 hari</strong>) → Persiapan → Persidangan (jawaban, replik, duplik, pembuktian, kesimpulan) → Putusan → Banding (PTTUN), Kasasi, PK.</li>
+                        <li>• <strong class="text-white">Objek Sengketa:</strong> <strong>KTUN</strong> (SK pemberhentian PNS, pencabutan izin) dan <strong>Tindakan Faktual</strong> (penyegelan/pembongkaran tanpa prosedur, razia ilegal).</li>
+                    </ul>
+                </article>
+            </div>
+
+            <!-- 3. Qadhi al-Mazalim -->
+            <article class="cosmic-card rounded-2xl p-6 sm:p-7 space-y-5 border-fuchsia-500/35">
+                <h2 class="font-orbitron font-bold text-xl text-fuchsia-300 flex items-center gap-3">
+                    <span class="font-mono-tech text-sm px-2.5 py-1 rounded bg-fuchsia-500/20 border border-fuchsia-400/35">04</span>
+                    Qādhi al-Mazālim & Relevansi Modern
+                </h2>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    Lembaga peradilan khusus dalam tradisi Islam klasik (muncul masa Umayyah, berkembang masa Abbasiyah) yang menangani tindakan zalim (<em>ẓulm</em>) dan penyalahgunaan kekuasaan oleh pejabat negara. Bertindak cepat tanpa formalitas berbelit, menjadi cikal-bakal PTUN dan Ombudsman.
+                </p>
+
+                <!-- Table Perbandingan -->
+                <div class="overflow-x-auto rounded-xl border border-fuchsia-500/25">
+                    <table class="w-full text-left text-sm space-table">
+                        <thead>
+                            <tr>
+                                <th class="p-3">Aspek</th>
+                                <th class="p-3">Qādhi al-Mazālim</th>
+                                <th class="p-3">PTUN</th>
+                                <th class="p-3">Ombudsman</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-slate-300">
+                            <tr>
+                                <td class="p-3 font-semibold text-white">Sifat Lembaga</td>
+                                <td class="p-3">Peradilan khusus pemerintahan Islam</td>
+                                <td class="p-3">Peradilan administrasi negara</td>
+                                <td class="p-3">Pengawas pelayanan publik (non-yudisial)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-white">Objek Perkara</td>
+                                <td class="p-3">Kezaliman & penyalahgunaan kekuasaan pejabat</td>
+                                <td class="p-3">Keputusan/tindakan administrasi merugikan</td>
+                                <td class="p-3">Maladministrasi (penundaan, diskriminasi)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-white">Kewenangan</td>
+                                <td class="p-3">Sangat luas (termasuk pejabat tinggi)</td>
+                                <td class="p-3">Terbatas pada sengketa TUN</td>
+                                <td class="p-3">Memberi rekomendasi</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-white">Sifat Putusan</td>
+                                <td class="p-3 text-cyan-300 font-semibold">Mengikat & langsung dieksekusi</td>
+                                <td class="p-3 text-cyan-300 font-semibold">Mengikat</td>
+                                <td class="p-3 text-amber-300">Tidak mengikat (rekomendatif)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Implementasi Nilai Islam -->
+                <div class="p-4 rounded-xl bg-space-900/70 border border-slate-700/60">
+                    <h3 class="font-orbitron text-xs font-bold text-cyan-300 uppercase mb-2.5">5 Implementasi Nilai ke Sistem Modern:</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs sm:text-sm text-slate-300">
+                        <div class="p-2.5 rounded-lg bg-space-800/70 border border-slate-700/50">1. PTUN lebih pro-rakyat & responsif</div>
+                        <div class="p-2.5 rounded-lg bg-space-800/70 border border-slate-700/50">2. Penguatan daya ikat rekomendasi Ombudsman</div>
+                        <div class="p-2.5 rounded-lg bg-space-800/70 border border-slate-700/50">3. <em>Moral governance</em> (amanah & antikorupsi)</div>
+                        <div class="p-2.5 rounded-lg bg-space-800/70 border border-slate-700/50">4. <em>Restorative administrative justice</em></div>
+                        <div class="p-2.5 rounded-lg bg-space-800/70 border border-slate-700/50">5. Fleksibilitas memeriksa maladministrasi berat</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Bottom Navigation -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-cyan-500/20">
+                <button onclick="navigateTo('view-hub')" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-space-800 hover:bg-space-700 border border-cyan-400/35 text-cyan-300 font-orbitron text-xs font-bold tracking-wider transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    Kembali ke Daftar Materi
+                </button>
+                <button onclick="navigateTo('view-materi-3')" class="px-4 py-3 rounded-xl bg-space-900 hover:bg-space-800 border border-slate-700 text-slate-300 font-orbitron text-xs font-bold cursor-pointer">
+                    ← Materi 03
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: NAVIGATION & ANIMATED DEEP-SPACE STARFIELD                -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * Single-Page Navigation Handler
+         * Switches between Landing, Hub (Daftar Materi), and individual Materi views.
+         */
+        function navigateTo(viewId) {
+            try {
+                const sections = document.querySelectorAll('.view-section');
+                sections.forEach(sec => sec.classList.remove('active'));
+
+                const target = document.getElementById(viewId);
+                if (target) {
+                    target.classList.add('active');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            } catch (err) {
+                console.error('Navigation error:', err);
+            }
+        }
+
+        /**
+         * Animated Cosmic Starfield Background
+         * Dynamically resizes with viewport and renders twinkling stars.
+         */
+        (function initStarfield() {
+            const canvas = document.getElementById('space-canvas');
+            const ctx = canvas.getContext('2d');
+            let stars = [];
+            const starCount = 135;
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                createStars();
+            }
+
+            function createStars() {
+                stars = [];
+                const colors = ['#FFFFFF', '#A5F3FC', '#C4B5FD', '#E0E7FF'];
+                for (let i = 0; i < starCount; i++) {
+                    stars.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        radius: Math.random() * 1.6 + 0.3,
+                        alpha: Math.random() * 0.8 + 0.2,
+                        deltaAlpha: (Math.random() * 0.015 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+                        speedY: Math.random() * 0.14 + 0.03,
+                        color: colors[Math.floor(Math.random() * colors.length)]
+                    });
+                }
+            }
+
+            function animateStars() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                for (let i = 0; i < stars.length; i++) {
+                    const s = stars[i];
+                    s.alpha += s.deltaAlpha;
+                    if (s.alpha <= 0.15 || s.alpha >= 1) {
+                        s.deltaAlpha *= -1;
+                    }
+
+                    // Slow cosmic drift upward
+                    s.y -= s.speedY;
+                    if (s.y < -2) {
+                        s.y = canvas.height + 2;
+                        s.x = Math.random() * canvas.width;
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = s.color;
+                    ctx.globalAlpha = Math.max(0.1, Math.min(1, s.alpha));
+                    ctx.fill();
+                }
+
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(animateStars);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            window.onload = function () {
+                resizeCanvas();
+                animateStars();
+            };
+        })();
+    </script>
+</body>
+</html>
